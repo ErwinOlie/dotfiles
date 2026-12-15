@@ -4,8 +4,9 @@
   outputs = { nixpkgs, ... }: {
     nixosConfigurations.thinkpad-x1 = nixpkgs.lib.nixosSystem {
       modules = [
-        ./base.nix
-        ./thinkpad-x1.nix
+        ./modules/base.nix
+        ./modules/audio.nix
+        ./hosts/thinkpad-x1.nix
       ];
     };
   };
