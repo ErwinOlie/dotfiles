@@ -21,10 +21,6 @@
 
   networking.networkmanager.enable = true;
 
-  services.resolved.enable = true;
-
-  services.resolved.fallbackDns = [ "1.1.1.1" "9.9.9.9" ];
-
   services.displayManager.sddm.enable = true;
 
   services.desktopManager.plasma6.enable = true;
