@@ -18,12 +18,14 @@
   hardware.enableRedistributableFirmware = true;
   networking.networkmanager.enable = true;
 
+  services.displayManager.sddm.enable = true;
+  services.desktopManager.plasma6.enable = true;
+
   users.users.erwin = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
   };
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
   environment.systemPackages = [ pkgs.git ];
 
   system.stateVersion = "25.11";
