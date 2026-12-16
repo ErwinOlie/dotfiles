@@ -3,6 +3,6 @@
 {
   services.printing = {
     enable = true;
-    drivers = [ pkgs.cups-dymo ];
+    drivers = [ (pkgs.callPackage ../packages/dymo-lw550.nix { }) ];
   };
 }
