@@ -1,6 +1,6 @@
 { pkgs, ... }:
 
 {
-  home.stateVersion = "25.11";
-  home.packages = [ pkgs.jetbrains.idea-oss ];
+  home.stateVersion = "26.11";
+  home.packages = [ pkgs.intellij-idea ];
 }
