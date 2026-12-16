@@ -14,7 +14,6 @@
         ./hosts/thinkpad-x1.nix
         home-manager.nixosModules.home-manager
         {
-          nixpkgs.config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "intellij-idea";
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.users.erwin = import ./erwin.nix;
