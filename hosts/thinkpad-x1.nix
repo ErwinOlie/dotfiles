@@ -3,7 +3,6 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # Use legacy Intel HDA for the internal speakers.
   boot.extraModprobeConfig = ''
     options snd-intel-dspcfg dsp_driver=1
   '';
