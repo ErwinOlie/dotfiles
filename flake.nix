@@ -6,26 +6,19 @@
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { nixpkgs, home-manager, ... }:
-    let
-      mkHost = host: nixpkgs.lib.nixosSystem {
-        modules = [
-          ./modules/base.nix
-          ./modules/audio.nix
-          host
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              users.erwin = import ./home/erwin.nix;
-            };
-          }
-        ];
-      };
-    in {
-      nixosConfigurations = {
-        thinkpad-x1 = mkHost ./hosts/thinkpad-x1.nix;
-      };
+  outputs = { nixpkgs, home-manager, ... }: {
+    nixosConfigurations.thinkpad-x1 = nixpkgs.lib.nixosSystem {
+      modules = [
+        ./modules/base.nix
+        ./modules/audio.nix
+        ./hosts/thinkpad-x1.nix
+        home-manager.nixosModules.home-manager
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.users.erwin = import ./home/erwin.nix;
+        }
+      ];
     };
+  };
 }
