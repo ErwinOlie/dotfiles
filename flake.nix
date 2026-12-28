@@ -11,6 +11,7 @@
       modules = [
         ./modules/base.nix
         ./modules/audio.nix
+        ./modules/dymo.nix
         ./hosts/thinkpad-x1.nix
         home-manager.nixosModules.home-manager
         {
