@@ -12,7 +12,6 @@ stdenv.mkDerivation {
 
   buildInputs = [ cups boost ];
 
-  # Build only the LabelWriter filter referenced by lw550.ppd.
   buildPhase = ''
     runHook preBuild
     $CXX -std=c++17 -pthread -include ctime -include cstdint -include cups/ppd.h \
