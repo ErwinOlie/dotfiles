@@ -5,6 +5,7 @@
   ];
 
   networking.networkmanager.enable = true;
+  time.timeZone = "Europe/Amsterdam";
 
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
